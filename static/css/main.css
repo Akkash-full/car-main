@@ -1,0 +1,32 @@
+ body{
+    margin: 0;
+    padding: 0;
+    background-image: url(Images/background.gif);
+    overflow-x: hidden;
+    font-family: 'Pacifico';
+    width: 100vw;
+}
+.services h2 {
+  font-size: 2rem;
+}
+#callImage{
+  mix-blend-mode: darken;
+}
+#img2:hover {
+  transition: 3s;
+  transform: rotateY(150deg);
+}
+ol li:hover{
+  border-top: 3px solid black;
+  border-bottom: 3px solid black;
+  transition: 1s;
+}
+
+@media (max-width: 576px) {
+  .services h2 {
+    font-size: 1.5rem;
+  }
+  .services h3 {
+    font-size: 1.2rem;
+  }
+}
