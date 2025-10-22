@@ -1,0 +1,11 @@
+{
+  "client": {
+    "source": "client"
+  },
+  "appsail": [
+    {
+      "source": "appsail-python",
+      "name": "car-management-service"
+    }
+  ]
+}

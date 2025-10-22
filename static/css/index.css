@@ -7,7 +7,7 @@
   --antiflash-white: hsl(0, 0%, 93%);
   --white-alpha: hsla(0, 0%, 100%, 0.2);
   --night: hsl(0, 0%, 7%);
-  --mantis: hsl(105, 51%, 58%);
+  --mantis: hsl(49, 78%, 49%);
   --platinum: hsl(0, 0%, 87%);
   --dim-gray: hsl(0, 0%, 45%);
   --charcoal: hsl(231, 14%, 29%);
@@ -132,9 +132,11 @@ body {
   left: 8.7%;
 }
 
+#theme,
 #db_btn_signIn,
 #db_btn_regi,
-#db_btn_admin {
+#db_btn_admin,
+#db_btn_cart {
   width: 110px;
   height: 35px;
   position: fixed;
@@ -144,23 +146,29 @@ body {
   transition: all 0.3s ease;
 }
 
+#theme { left: 64%; }
 #db_btn_signIn { left: 73%; }
 #db_btn_regi { left: 82%; }
-#db_btn_admin { left: 91%; }
+/* #db_btn_admin { left: 91%; } */
+#db_btn_cart { left: 91%; }
 
+#theme:hover,
 #db_btn_signIn:hover,
-#db_btn_regi:hover {
+#db_btn_regi:hover,
+#db_btn_cart:hover {
   background-color: white;
   color: #f39c12;
 }
 
-#db_btn_sign_a,
+#theme,
 #db_btn_regi_a,
-#db_btn_admin_a {
+#db_btn_admin_a,
+#db_btn_cart {
   text-decoration: none;
   color: white;
 }
 
+#theme:hover,
 #db_btn_sign_a:hover,
 #db_btn_regi_a:hover,
 #db_btn_admin_a:hover {

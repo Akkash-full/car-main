@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -16,16 +17,89 @@
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=Oswald&family=Outfit:wght@400;500;600;800&display=swap"
       rel="stylesheet">
+
+      <style>
+       
+  .card-banner img {
+    height: 200px !important;
+    width: 100%;
+  }
+
+  /* 🌞 Light Theme (Default) */
+  /* body {
+    background-color: #ffffff;
+    color: #000000;
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  header, footer, #db_navbar {
+    background-color: #f8f9fa;
+  }
+
+  .btn {
+    background-color: #000;
+    color: #fff;
+    transition: 0.3s;
+  }
+
+  .btn:hover {
+    background-color: #444;
+  } */
+
+  /* 🌙 Dark Theme */
+  body.dark-theme {
+    background-color:white;
+    color: black;
+  }
+
+  body.dark-theme header,
+  body.dark-theme footer,
+  body.dark-theme #db_navbar {
+    background-color: black;
+  }
+
+  body.dark-theme .btn {
+    background-color: black;
+    color: white;
+  }
+
+  body.dark-theme .btn:hover {
+    background-color: #ddd;
+  }
+
+  /* Smooth transitions for all */
+  * {
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  </style>
 </head>
 <body>
 
 <section id="db_navbar">
+  
     <div id="db_navBarCaption">
         <img id="db_logo" src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo">
         <h1 id="db_title_name">GOLD MEDAL AUTOMOTIVE</h1>
-        <!-- <button type="button" class="btn" id="db_btn_signIn"><a href="{{ url_for('login') }}" id="db_btn_sign_a">Sign In</a></button> -->
+        <button type="button" class="btn" id="db_btn_signIn"><a href="{{ url_for('login') }}" id="db_btn_user_a">Login</a>
+</button>
+         <button type="button" class="btn" id="theme"><svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-snow" viewBox="0 0 16 16">
+  <path d="M8 16a.5.5 0 0 1-.5-.5v-1.293l-.646.647a.5.5 0 0 1-.707-.708L7.5 12.793V8.866l-3.4 1.963-.496 1.85a.5.5 0 1 1-.966-.26l.237-.882-1.12.646a.5.5 0 0 1-.5-.866l1.12-.646-.884-.237a.5.5 0 1 1 .26-.966l1.848.495L7 8 3.6 6.037l-1.85.495a.5.5 0 0 1-.258-.966l.883-.237-1.12-.646a.5.5 0 1 1 .5-.866l1.12.646-.237-.883a.5.5 0 1 1 .966-.258l.495 1.849L7.5 7.134V3.207L6.147 1.854a.5.5 0 1 1 .707-.708l.646.647V.5a.5.5 0 1 1 1 0v1.293l.647-.647a.5.5 0 1 1 .707.708L8.5 3.207v3.927l3.4-1.963.496-1.85a.5.5 0 1 1 .966.26l-.236.882 1.12-.646a.5.5 0 0 1 .5.866l-1.12.646.883.237a.5.5 0 1 1-.26.966l-1.848-.495L9 8l3.4 1.963 1.849-.495a.5.5 0 0 1 .259.966l-.883.237 1.12.646a.5.5 0 0 1-.5.866l-1.12-.646.236.883a.5.5 0 1 1-.966.258l-.495-1.849-3.4-1.963v3.927l1.353 1.353a.5.5 0 0 1-.707.708l-.647-.647V15.5a.5.5 0 0 1-.5.5z"/>
+</svg></button>
         <button type="button" class="btn" id="db_btn_regi"><a href="{{ url_for('booknow') }}"id="db_btn_regi_a">Book Now</a></button>
-        <button type="button" class="btn" id="db_btn_admin"><a href="{{ url_for('dashboard') }}" id="db_btn_admin_a">Admin</a></button>
+        <!-- <button type="button" class="btn" id="db_btn_admin"><a href="{{ url_for('login') }}" id="db_btn_admin_a">Admin</a> -->
+{% if session.get('user_email') %}
+    {% set user_trips = trips | selectattr('customer_email', 'equalto', session['user_email']) | list %}
+    {% if user_trips %}
+        <a href="{{ url_for('user_cart') }}" type="button" class="btn btn-warning" id="db_btn_cart">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-minecart-loaded" viewBox="0 0 16 16">
+                <path d="M4 15a1 1 0 1 1 0-2 1 1 0 0 1 0 2m0 1a2 2 0 1 0 0-4 2 2 0 0 0 0 4m8-1a1 1 0 1 1 0-2 1 1 0 0 1 0 2m0 1a2 2 0 1 0 0-4 2 2 0 0 0 0 4M.115 3.18A.5.5 0 0 1 .5 3h15a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 14 12H2a.5.5 0 0 1-.491-.408l-1.5-8a.5.5 0 0 1 .106-.411zm.987.82 1.313 7h11.17l1.313-7z"/>
+                <path fill-rule="evenodd" d="M6 1a2.498 2.498 0 0 1 4 0c.818 0 1.545.394 2 1 .67 0 1.552.57 2 1h-2c-.314 0-.611-.15-.8-.4-.274-.365-.71-.6-1.2-.6-.314 0-.611-.15-.8-.4a1.497 1.497 0 0 0-2.4 0c-.189.25-.486.4-.8.4-.507 0-.955.251-1.228.638q-.136.194-.308.362H3c.13-.147.401-.432.562-.545a1.6 1.6 0 0 0 .393-.393A2.5 2.5 0 0 1 6 1"/>
+            </svg>
+            Cart ({{ user_trips | length }})
+        </a>
+    {% endif %}
+{% endif %}
+
     </div>
 </section>
 
@@ -38,8 +112,8 @@
 
 <section class="section product">
     <div class="container">
-      <h2 class="h2 section-title">Our Vehicle Fleet</h2>
-      <span class="span section-text">Sit labore et officia eiusmod tempor officia eiusmod dolor exercitation nulla dolore ut id velit et ut anim.</span>
+      <h2 class="h2 section-title">Our Vehicle collection</h2>
+      <span class="span section-text">“Work and duty take time and effort, sometimes causing pain, sometimes bringing satisfaction.”</span>
 
       <ul class="vehicle-list">
 
@@ -47,21 +121,21 @@
         <li class="vehicle-item">
           <div class="vehicle-card">
             <figure class="card-banner img-holder">
-              <img src="{{ url_for('static', filename='images/jeep-renegade.jpg') }}" alt="Jeep Renegade" class="img-cover">
+              <img src="{{ url_for('static', filename='images/familytour.jpg') }}" alt="Jeep Renegade" class="img-cover">
             </figure>
             <div class="vehicle-card-content">
               <div class="title-wrapper">
-                <h4 class="h4 card-title">Jeep Renegade</h4>
-                <div><ion-icon name="heart"></ion-icon><span class="span">74</span></div>
+                <h4 class="h4 card-title">Family Tours</h4>
+                <!-- <div><ion-icon name="heart"></ion-icon><span class="span">74</span></div> -->
               </div>
               <ul class="card-list slider-list">
                 <li class="card-item"><img src="{{ url_for('static', filename='images/1.svg') }}" alt="icon" class="icon"><span class="span">5</span></li>
                 <li class="card-item"><img src="{{ url_for('static', filename='images/2.svg') }}" alt="icon" class="icon"><span class="span">2</span></li>
                 <li class="card-item"><img src="{{ url_for('static', filename='images/3.svg') }}" alt="icon" class="icon"><span class="span">4</span></li>
-                <li class="card-item"><img src="{{ url_for('static', filename='images/4.svg') }}" alt="icon" class="icon"><span class="span">SUV</span></li>
+                <!-- <li class="card-item"><img src="{{ url_for('static', filename='images/4.svg') }}" alt="icon" class="icon"><span class="span">SUV</span></li> -->
               </ul>
               <div class="card-data">
-                <div class="card-price"><span class="span">Daily rate from</span><span class="rate">$265</span></div>
+                <div class="card-price"><span class="span">Daily rate from</span><span class="rate">&#8377; 1000</span></div>
                 <a href="{{ url_for('booknow') }}"><button class="btn">Rent Now</button></a>
               </div>
             </div>
@@ -72,21 +146,21 @@
         <li class="vehicle-item">
           <div class="vehicle-card">
             <figure class="card-banner img-holder">
-              <img src="{{ url_for('static', filename='images/bmw-m5.jpg') }}" alt="BMW M2" class="img-cover">
+              <img src="{{ url_for('static', filename='images/couple.jpg') }}" alt="BMW M2" class="img-cover couple">
             </figure>
             <div class="vehicle-card-content">
               <div class="title-wrapper">
-                <h4 class="h4 card-title">BMW M2</h4>
-                <ion-icon name="heart"></ion-icon><span class="span">36</span>
+                <h4 class="h4 card-title">Couples Tour</h4>
+                <!-- <ion-icon name="heart"></ion-icon><span class="span">36</span> -->
               </div>
               <ul class="card-list slider-list">
                 <li class="card-item"><img src="{{ url_for('static', filename='images/1.svg') }}" alt="icon" class="icon"><span class="span">5</span></li>
                 <li class="card-item"><img src="{{ url_for('static', filename='images/2.svg') }}" alt="icon" class="icon"><span class="span">2</span></li>
                 <li class="card-item"><img src="{{ url_for('static', filename='images/3.svg') }}" alt="icon" class="icon"><span class="span">4</span></li>
-                <li class="card-item"><img src="{{ url_for('static', filename='images/4.svg') }}" alt="icon" class="icon"><span class="span">Sedan</span></li>
+                <!-- <li class="card-item"><img src="{{ url_for('static', filename='images/4.svg') }}" alt="icon" class="icon"><span class="span">Sedan</span></li> -->
               </ul>
               <div class="card-data">
-                <div class="card-price"><span class="span">Daily rate from</span><span class="rate">$244</span></div>
+                <div class="card-price"><span class="span">Daily rate from</span><span class="rate">&#8377; 1000</span></div>
                 <a href="{{ url_for('booknow') }}"><button class="btn">Rent Now</button></a>
               </div>
             </div>
@@ -95,21 +169,21 @@
  <li class="vehicle-item">
           <div class="vehicle-card">
             <figure class="card-banner img-holder">
-              <img src="{{ url_for('static', filename='images/ferrari-enzo.jpg') }}" alt="ferrari" class="img-cover">
+              <img src="{{ url_for('static', filename='images/friends.avif') }}" alt="ferrari" class="img-cover">
             </figure>
             <div class="vehicle-card-content">
               <div class="title-wrapper">
-                <h4 class="h4 card-title">BMW M2</h4>
-                <ion-icon name="heart"></ion-icon><span class="span">36</span>
+                <h4 class="h4 card-title">Friends Tour</h4>
+                <!-- <ion-icon name="heart"></ion-icon><span class="span">36</span> -->
               </div>
               <ul class="card-list slider-list">
                 <li class="card-item"><img src="{{ url_for('static', filename='images/1.svg') }}" alt="icon" class="icon"><span class="span">5</span></li>
                 <li class="card-item"><img src="{{ url_for('static', filename='images/2.svg') }}" alt="icon" class="icon"><span class="span">2</span></li>
                 <li class="card-item"><img src="{{ url_for('static', filename='images/3.svg') }}" alt="icon" class="icon"><span class="span">4</span></li>
-                <li class="card-item"><img src="{{ url_for('static', filename='images/4.svg') }}" alt="icon" class="icon"><span class="span">Sedan</span></li>
+                <!-- <li class="card-item"><img src="{{ url_for('static', filename='images/4.svg') }}" alt="icon" class="icon"><span class="span">Sedan</span></li>-->
               </ul>
               <div class="card-data">
-                <div class="card-price"><span class="span">Daily rate from</span><span class="rate">$244</span></div>
+                <div class="card-price"><span class="span">Daily rate from</span><span class="rate">&#8377; 1000</span></div>
                 <a href="{{ url_for('booknow') }}"><button class="btn">Rent Now</button></a>
               </div>
             </div>
@@ -118,21 +192,21 @@
  <li class="vehicle-item">
           <div class="vehicle-card">
             <figure class="card-banner img-holder">
-              <img src="{{ url_for('static', filename='images/ford-raptor.jpg') }}" alt="ford-raptor" class="img-cover">
+              <img src="{{ url_for('static', filename='images/officemeeting.avif') }}" alt="ford-raptor" class="img-cover">
             </figure>
             <div class="vehicle-card-content">
               <div class="title-wrapper">
-                <h4 class="h4 card-title">BMW M2</h4>
-                <ion-icon name="heart"></ion-icon><span class="span">36</span>
+                <h4 class="h4 card-title">Office Meetings</h4>
+                <!-- <ion-icon name="heart"></ion-icon><span class="span">36</span> -->
               </div>
               <ul class="card-list slider-list">
                 <li class="card-item"><img src="{{ url_for('static', filename='images/1.svg') }}" alt="icon" class="icon"><span class="span">5</span></li>
                 <li class="card-item"><img src="{{ url_for('static', filename='images/2.svg') }}" alt="icon" class="icon"><span class="span">2</span></li>
                 <li class="card-item"><img src="{{ url_for('static', filename='images/3.svg') }}" alt="icon" class="icon"><span class="span">4</span></li>
-                <li class="card-item"><img src="{{ url_for('static', filename='images/4.svg') }}" alt="icon" class="icon"><span class="span">Sedan</span></li>
+                <!-- <li class="card-item"><img src="{{ url_for('static', filename='images/4.svg') }}" alt="icon" class="icon"><span class="span">Sedan</span></li> -->
               </ul>
               <div class="card-data">
-                <div class="card-price"><span class="span">Daily rate from</span><span class="rate">$244</span></div>
+                <div class="card-price"><span class="span">Daily rate from</span><span class="rate">&#8377; 1000</span></div>
                 <a href="{{ url_for('booknow') }}"><button class="btn">Rent Now</button></a>
               </div>
             </div>
@@ -141,21 +215,21 @@
  <li class="vehicle-item">
           <div class="vehicle-card">
             <figure class="card-banner img-holder">
-              <img src="{{ url_for('static', filename='images/mini-cooper.jpg') }}" alt="mini-cooper" class="img-cover">
+              <img src="{{ url_for('static', filename='images/wedding.jpg') }}" alt="mini-cooper" class="img-cover h-50">
             </figure>
             <div class="vehicle-card-content">
               <div class="title-wrapper">
-                <h4 class="h4 card-title">BMW M2</h4>
-                <ion-icon name="heart"></ion-icon><span class="span">36</span>
+                <h4 class="h4 card-title">Wedding Function</h4>
+                <!-- <ion-icon name="heart"></ion-icon><span class="span">36</span> -->
               </div>
               <ul class="card-list slider-list">
                 <li class="card-item"><img src="{{ url_for('static', filename='images/1.svg') }}" alt="icon" class="icon"><span class="span">5</span></li>
                 <li class="card-item"><img src="{{ url_for('static', filename='images/2.svg') }}" alt="icon" class="icon"><span class="span">2</span></li>
                 <li class="card-item"><img src="{{ url_for('static', filename='images/3.svg') }}" alt="icon" class="icon"><span class="span">4</span></li>
-                <li class="card-item"><img src="{{ url_for('static', filename='images/4.svg') }}" alt="icon" class="icon"><span class="span">Sedan</span></li>
+                <!-- <li class="card-item"><img src="{{ url_for('static', filename='images/4.svg') }}" alt="icon" class="icon"><span class="span">Sedan</span></li> -->
               </ul>
               <div class="card-data">
-                <div class="card-price"><span class="span">Daily rate from</span><span class="rate">$244</span></div>
+                <div class="card-price"><span class="span">Daily rate from</span><span class="rate">&#8377; 1000</span></div>
                 <a href="{{ url_for('booknow') }}"><button class="btn">Rent Now</button></a>
               </div>
             </div>
@@ -164,21 +238,21 @@
  <li class="vehicle-item">
           <div class="vehicle-card">
             <figure class="card-banner img-holder">
-              <img src="{{ url_for('static', filename='images/vw-polo.jpg') }}" alt="vw-polo" class="img-cover">
+              <img src="{{ url_for('static', filename='images/airport.jpg') }}" alt="vw-polo" class="img-cover">
             </figure>
             <div class="vehicle-card-content">
               <div class="title-wrapper">
-                <h4 class="h4 card-title">BMW M2</h4>
-                <ion-icon name="heart"></ion-icon><span class="span">36</span>
+                <h4 class="h4 card-title">Airport Transfer</h4>
+                <!-- <ion-icon name="heart"></ion-icon><span class="span">36</span> -->
               </div>
               <ul class="card-list slider-list">
                 <li class="card-item"><img src="{{ url_for('static', filename='images/1.svg') }}" alt="icon" class="icon"><span class="span">5</span></li>
                 <li class="card-item"><img src="{{ url_for('static', filename='images/2.svg') }}" alt="icon" class="icon"><span class="span">2</span></li>
                 <li class="card-item"><img src="{{ url_for('static', filename='images/3.svg') }}" alt="icon" class="icon"><span class="span">4</span></li>
-                <li class="card-item"><img src="{{ url_for('static', filename='images/4.svg') }}" alt="icon" class="icon"><span class="span">Sedan</span></li>
+                <!-- <li class="card-item"><img src="{{ url_for('static', filename='images/4.svg') }}" alt="icon" class="icon"><span class="span">Sedan</span></li> -->
               </ul>
               <div class="card-data">
-                <div class="card-price"><span class="span">Daily rate from</span><span class="rate">$244</span></div>
+                <div class="card-price"><span class="span">Daily rate from</span><span class="rate">&#8377; 1000</span></div>
                 <a href="{{ url_for('booknow') }}"><button class="btn">Rent Now</button></a>
               </div>
             </div>
@@ -190,50 +264,99 @@
     </div>
 </section>
 
-<footer class="text-center text-lg-start text-white" style="background-color: #4f545f">
-  <section class="d-flex justify-content-center justify-content-lg-between p-4 border-bottom">
-    <div class="me-5 d-none d-lg-block"><span>Get connected with us on social networks :</span></div>
-    <div>
-      <a href="#"><img src="{{ url_for('static', filename='assets/icon/social/icons8_google_32.png') }}"></a>
-      <a href="#"><img src="{{ url_for('static', filename='assets/icon/social/facebook_32.png') }}"></a>
-      <a href="#"><img src="{{ url_for('static', filename='assets/icon/social/icons8_instagram_32.png') }}"></a>
-      <a href="#"><img src="{{ url_for('static', filename='assets/icon/social/icons8_twitter_32.png') }}"></a>
-      <a href="#"><img src="{{ url_for('static', filename='assets/icon/social/icons8_linkedin_circled_32.png') }}"></a>
+<footer class="text-center text-lg-start text-white" style="background-color:#4f545f;">
+  <!-- Social Section -->
+  <section class="d-flex flex-column flex-lg-row justify-content-center justify-content-lg-between align-items-center p-4 border-bottom">
+    <!-- Left text -->
+    <div class="mb-3 mb-lg-0 text-center text-lg-start">
+      <span class="me-3">Get connected with us on social networks:</span>
+    </div>
+
+    <!-- Right icons -->
+    <div class="d-flex justify-content-center align-items-center gap-3">
+      <a href="#">
+        <img src="{{ url_for('static', filename='images/social/icons8_google_32.png') }}" alt="Google">
+      </a>
+      <a href="#">
+        <img src="{{ url_for('static', filename='images/social/facebook_32.png') }}" alt="Facebook">
+      </a>
+      <a href="#">
+        <img src="{{ url_for('static', filename='images/social/icons8_instagram_32.png') }}" alt="Instagram">
+      </a>
+      <a href="#">
+        <img src="{{ url_for('static', filename='images/social/icons8_twitter_32.png') }}" alt="Twitter">
+      </a>
+      <a href="#">
+        <img src="{{ url_for('static', filename='images/social/icons8_linkedin_circled_32.png') }}" alt="LinkedIn">
+      </a>
     </div>
   </section>
 
-  <section class="mt-5">
+  <!-- Links Section -->
+  <section class="py-5">
     <div class="container text-center text-md-start">
       <div class="row mt-3">
-        <div><img src="{{ url_for('static', filename='images/logo.png') }}" style="width:150px; height:150px;"></div>
-        <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mb-4">
-          <h6 class="text-uppercase fw-bold mb-4">Gold Medal AutoMotive</h6>
-          <p>Here you can use rows and columns to organize your footer content.</p>
+
+        <!-- Logo & About -->
+        <div class="col-12 col-md-3 col-lg-4 mb-4">
+          <img src="{{ url_for('static', filename='images/logo.png') }}" alt="Logo" class="img-fluid mb-3" style="width:120px;">
+          <h6 class="text-uppercase fw-bold mb-3">Gold Medal Automotive</h6>
+          <p>Here you can use rows and columns to organize your footer content responsively.</p>
         </div>
-        <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mb-4">
-          <h6 class="text-uppercase fw-bold mb-4">Products</h6>
-          <p><a href="#" class="text-reset">Chevrloat</a></p>
-          <p><a href="#" class="text-reset">Dodge</a></p>
-          <p><a href="#" class="text-reset">BMW</a></p>
+
+        <!-- Products -->
+        <div class="col-6 col-md-3 col-lg-2 mb-4">
+          <h6 class="text-uppercase fw-bold mb-3">Products</h6>
+          <p><a href="#" class="text-reset text-decoration-none">Chevrolet</a></p>
+          <p><a href="#" class="text-reset text-decoration-none">Dodge</a></p>
+          <p><a href="#" class="text-reset text-decoration-none">BMW</a></p>
         </div>
-        <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mb-4">
-          <h6 class="text-uppercase fw-bold mb-4">Useful links</h6>
-          <p><a href="#" class="text-reset">Products</a></p>
-          <p><a href="#" class="text-reset">Rating</a></p>
-          <p><a href="#" class="text-reset">Help</a></p>
+
+        <!-- Useful Links -->
+        <div class="col-6 col-md-3 col-lg-2 mb-4">
+          <h6 class="text-uppercase fw-bold mb-3">Useful Links</h6>
+          <p><a href="#" class="text-reset text-decoration-none">Products</a></p>
+          <p><a href="#" class="text-reset text-decoration-none">Rating</a></p>
+          <p><a href="#" class="text-reset text-decoration-none">Help</a></p>
         </div>
-        <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mb-4">
-          <h6 class="text-uppercase fw-bold mb-4">Contact Us</h6>
-          <p><img src="{{ url_for('static', filename='assets/icon/social/icons8_home_page_16.png') }}"> Walgama, Matara, Sri Lanka</p>
-          <p><img src="{{ url_for('static', filename='assets/icon/social/icons8_Mail_16.png') }}"> goldmedal@gmail.com</p>
-          <p><img src="{{ url_for('static', filename='assets/icon/social/icons8_phone_16.png') }}"> +94 741 900 680</p>
+
+        <!-- Contact -->
+        <div class="col-12 col-md-4 col-lg-3 mb-4">
+          <h6 class="text-uppercase fw-bold mb-3">Contact Us</h6>
+          <p><img src="{{ url_for('static', filename='images/social/icons8_home_page_16.png') }}" class="me-2">Walgama, Matara, Sri Lanka</p>
+          <p><img src="{{ url_for('static', filename='images/social/icons8_Mail_16.png') }}" class="me-2">goldmedal@gmail.com</p>
+          <p><img src="{{ url_for('static', filename='images/social/icons8_phone_16.png') }}" class="me-2">+94 741 900 680</p>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="text-center p-4" style="background-color:#1e2228;">© 2021 Copyright <b>Alpha X Software Company</b></div>
+  <!-- Copyright -->
+  <div class="text-center p-3" style="background-color:#1e2228;">
+    © 2025 Copyright <b>Alpha X Software Company</b>
+  </div>
 </footer>
+
+<script>
+  const themeButton = document.getElementById('theme');
+  const body = document.body;
+
+  // 🌗 Load saved theme from localStorage
+  const savedTheme = localStorage.getItem('theme');
+  if (savedTheme === 'dark') {
+    body.classList.add('dark-theme');
+  }
+
+  // 🌞🌙 Toggle theme
+  themeButton.addEventListener('click', () => {
+    body.classList.toggle('dark-theme');
+    const currentTheme = body.classList.contains('dark-theme') ? 'dark' : 'light';
+    localStorage.setItem('theme', currentTheme);
+  });
+
+
+
+</script>
 
 </body>
 </html>

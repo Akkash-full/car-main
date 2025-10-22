@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>{{ 'Edit Driver' if driver else 'Add Driver' }}</title>
+    <title>{{ 'Edit Car' if car else 'Add Car' }}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <style>
@@ -44,7 +44,7 @@
             background-color: #495057;
         }
 
-        /* Main content area */
+        /* Main content */
         .main-content {
             margin-left: 270px; /* space for sidebar */
             padding: 30px;
@@ -94,45 +94,56 @@
     <!-- Main Content -->
     <div class="main-content">
         <div class="form-container">
-            <h2>{{ 'Edit Driver' if driver else 'Add Driver' }}</h2>
+            <h2>{{ 'Edit Car' if car else 'Add Car' }}</h2>
             <form method="POST">
                 <div class="mb-3">
-                    <label>Name</label>
-                    <input type="text" name="driver_name" class="form-control" value="{{ driver.name if driver else '' }}" required>
+                    <label>Make</label>
+                    <input type="text" name="car_make" class="form-control" value="{{ car.make if car else '' }}" required>
                 </div>
                 <div class="mb-3">
-                    <label>Age</label>
-                    <input type="number" name="driver_age" class="form-control" value="{{ driver.age if driver else '' }}" min="18" max="99" placeholder="18" required>
+                    <label>Model</label>
+                    <input type="text" name="car_model" class="form-control" value="{{ car.model if car else '' }}" required>
                 </div>
                 <div class="mb-3">
-                    <label>Phone</label>
-                    <input type="tel" name="driver_phone" class="form-control" value="{{ driver.phone if driver else '' }}" pattern="^[4-9]\d{9}$" placeholder="9876543210" required>
+                    <label>Year</label>
+                    <input type="text" name="car_year" class="form-control" value="{{ car.year if car else '' }}">
                 </div>
                 <div class="mb-3">
-                    <label>Alternate Phone</label>
-                    <input type="tel" name="driver_alt_phone" class="form-control" value="{{ driver.alt_phone if driver else '' }}" pattern="^[4-9]\d{9}$" placeholder="9876543210">
+                    <label>License Plate</label>
+                    <input type="text" name="car_license" class="form-control" value="{{ car.license_plate if car else '' }}">
                 </div>
                 <div class="mb-3">
-                    <label>Email</label>
-                    <input type="email" name="driver_email" class="form-control" value="{{ driver.email if driver else '' }}">
+                    <label>Insurance No</label>
+                    <input type="text" name="car_insurance" class="form-control" value="{{ car.insurance_no if car else '' }}">
                 </div>
                 <div class="mb-3">
-                    <label>License</label>
-                    <input type="text" name="driver_license" class="form-control" value="{{ driver.license if driver else '' }}">
+                    <label>Color</label>
+                    <input type="text" name="car_color" class="form-control" value="{{ car.color if car else '' }}">
                 </div>
                 <div class="mb-3">
-                    <label>Expiry</label>
-                    <input type="text" name="driver_expiry" class="form-control" value="{{ driver.expiry if driver else '' }}">
-                </div>
-                <div class="mb-3">
-                    <label>Address</label>
-                    <textarea name="driver_address" class="form-control">{{ driver.address if driver else '' }}</textarea>
+                    <label>Seating Capacity</label>
+                    <input type="number" name="car_seating" class="form-control" value="{{ car.seating_capacity if car else '' }}">
                 </div>
                 <div class="mb-3">
                     <label>Notes</label>
-                    <textarea name="driver_notes" class="form-control">{{ driver.notes if driver else '' }}</textarea>
+                    <textarea name="car_notes" class="form-control">{{ car.notes if car else '' }}</textarea>
                 </div>
-                <button type="submit" class="btn btn-primary">{{ 'Update Driver' if driver else 'Add Driver' }}</button>
+                <div class="mb-3">
+                    <label>Status</label>
+                    <select name="car_status" class="form-select" required>
+                        <option value="available" {% if car and car.status == 'available' %}selected{% endif %}>Available</option>
+                        <option value="unavailable" {% if car and car.status == 'unavailable' %}selected{% endif %}>Unavailable</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label>EMI Date</label>
+                    <input type="date" name="car_emi_date" class="form-control" value="{{ car.emi_date if car else '' }}">
+                </div>
+                <div class="mb-3">
+                    <label>Service Date</label>
+                    <input type="date" name="car_service_date" class="form-control" value="{{ car.service_date if car else '' }}">
+                </div>
+                <button type="submit" class="btn btn-primary">{{ 'Update Car' if car else 'Add Car' }}</button>
                 <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Cancel</a>
             </form>
         </div>
