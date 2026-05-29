@@ -1,0 +1,8 @@
+Flask
+Flask-SQLAlchemy
+Flask-Migrate
+gunicorn
+mysql-connector-python
+python-dotenv
+Werkzeug
+Jinja2
