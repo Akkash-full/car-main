@@ -31,3 +31,6 @@ edit_driver
 
 # age validation
 edit_driver and booknow and edit_trip
+
+# export trip
+pip install openpyxl

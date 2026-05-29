@@ -1,0 +1,34 @@
+<h2 class="mb-4">Outside Drivers</h2>
+
+{% if drivers %}
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>License</th>
+            <th>Address</th>
+            <th>Notes</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for d in other_drivers %}
+        <tr>
+            <td>{{ d.name }}</td>
+            <td>{{ d.age }}</td>
+            <td>{{ d.phone }}</td>
+            <td>{{ d.email }}</td>
+            <td>{{ d.license }}</td>
+            <td>{{ d.address }}</td>
+            <td>{{ d.notes }}</td>
+            <td>{{ d.status }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No outside drivers found.</p>
+{% endif %}

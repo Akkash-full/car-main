@@ -491,7 +491,7 @@ import os, secrets
 
 # ---------------- FLASK APP ----------------
 app = Flask(__name__)
-app.secret_key = secrets.token_hex(16)  # Secure session key
+app.secret_key = secrets.token_hex(16)
 
 # ---------------- DATABASE CONFIG ----------------
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
@@ -499,6 +499,7 @@ app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///' + os.path.join(BASE_DIR, 't
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db = SQLAlchemy(app)
+
 
 # ---------------- ADMIN CREDENTIALS ----------------
 ADMIN_USER = "admin"
@@ -522,7 +523,27 @@ class Driver(db.Model):
     expiry = db.Column(db.String(50))
     address = db.Column(db.String(200))
     notes = db.Column(db.Text)
+    status = db.Column(db.String(50), default="available")
     trips = db.relationship('Trip', backref='driver', cascade="all, delete-orphan")
+
+class Other_Driver(db.Model):
+    __tablename__ = 'other_driver'   # ✔ MUST ADD THIS
+
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String(100))
+    age = db.Column(db.Integer)
+    phone = db.Column(db.String(50))
+    email = db.Column(db.String(100))
+    license = db.Column(db.String(50))
+    expiry = db.Column(db.String(50))
+    address = db.Column(db.String(200))
+    notes = db.Column(db.Text)
+    status = db.Column(db.String(50), default="available")
+
+    # Relationship ← MUST match FK in Trip
+    trips = db.relationship('Trip', backref='other_driver', lazy=True)
+
+
 
 class Car(db.Model):
     id = db.Column(db.Integer, primary_key=True)
@@ -542,6 +563,7 @@ class Car(db.Model):
 class Trip(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     driver_id = db.Column(db.Integer, db.ForeignKey('driver.id'))
+    other_driver_id = db.Column(db.Integer, db.ForeignKey('other_driver.id'), nullable=True)
     car_id = db.Column(db.Integer, db.ForeignKey('car.id'))
     pickup_location = db.Column(db.String(200))
     drop_location = db.Column(db.String(200))
@@ -556,6 +578,7 @@ class Trip(db.Model):
     customer_age = db.Column(db.Integer)
     notes = db.Column(db.Text)
     passengers_accompanying = db.Column(db.Integer)
+    booked_by = db.Column(db.String(20), default="guest")
 
 # ---------------- CREATE TABLES ----------------
 with app.app_context():
@@ -592,8 +615,11 @@ def login():
             flash(f"✅ Welcome {user.username}!", "success")
             return redirect(url_for('index'))
 
+        # Invalid credentials
         flash("❌ Invalid credentials", "danger")
+        return render_template('login.html')
 
+    # GET request
     return render_template('login.html')
 
 @app.route('/logout')
@@ -659,16 +685,18 @@ def add_driver(driver_id=None):
             driver.notes = data['driver_notes']
         else:
             driver = Driver(
-                name=data['driver_name'],
-                age=data['driver_age'],
-                phone=data['driver_phone'],
-                email=data['driver_email'],
-                license=data['driver_license'],
-                expiry=data['driver_expiry'],
-                address=data['driver_address'],
-                notes=data['driver_notes']
+            name=data['driver_name'],
+            age=data['driver_age'],
+            phone=data['driver_phone'],
+            email=data['driver_email'],
+            license=data['driver_license'],
+            expiry=data['driver_expiry'],
+            address=data['driver_address'],
+            notes=data['driver_notes'],
+            status=data['driver_status']
             )
-            db.session.add(driver)
+        db.session.add(driver)
+
         db.session.commit()
         flash("✅ Driver saved", "success")
         return redirect(url_for('dashboard'))
@@ -682,10 +710,34 @@ def delete_driver(driver_id):
     flash("🗑️ Driver deleted", "success")
     return redirect(url_for('dashboard'))
 
+#outside driver
+
+@app.route('/other_driver', methods=['GET', 'POST'])
+def other_driver_join():
+    if request.method == 'POST':
+        data = request.form
+
+        out_driver = Other_Driver(
+            name=data['driver_name'],
+            age=data['driver_age'],
+            phone=data['driver_phone'],
+            email=data['driver_email'],
+            license=data['driver_license'],
+            expiry=data['driver_expiry'],
+            address=data['driver_address'],
+            notes=data['driver_notes'],
+            status="pending"  # They need admin approval
+        )
+
+        db.session.add(out_driver)
+        db.session.commit()
+        flash("✅ Driver registration submitted! Please wait for approval.", "success")
+        return redirect(url_for('index'))
+
+    return render_template('other_driver.html')
+
 # # ---------------- CAR CRUD ----------------
 @app.route('/add_car', methods=['GET', 'POST'])
-
-
 @app.route('/edit_car/<int:car_id>', methods=['GET', 'POST'])
 def add_car(car_id=None):
     car = Car.query.get(car_id) if car_id else None
@@ -741,22 +793,34 @@ def delete_car(car_id):
 # # ---------------- BOOK NOW ----------------
 @app.route('/booknow', methods=['GET', 'POST'])
 def booknow():
-    drivers = Driver.query.all()
-    cars = Car.query.all()
+    drivers = Driver.query.filter_by(status="available").all()
+    cars = Car.query.filter_by(status="available").all()
 
     if request.method == 'POST':
-        if 'user_email' not in session:
-            flash("⚠️ Please login to book a trip", "warning")
-            return redirect(url_for('login'))
-
         data = request.form
+        car_id = data['car_id']
+        driver_id = data['driver_id']
+        trip_date = data['trip_date']
+
+        # 🔒 Check if car already booked for this date
+        existing_trip = Trip.query.filter_by(car_id=car_id, trip_date=trip_date).first()
+        if existing_trip:
+            flash("❌ This car is already booked for this date", "danger")
+            return redirect(url_for('booknow'))
+
+        # 🔒 Check if driver already booked for this date
+        existing_driver = Trip.query.filter_by(driver_id=driver_id, trip_date=trip_date).first()
+        if existing_driver:
+            flash("❌ This driver is already booked for this date", "danger")
+            return redirect(url_for('booknow'))
+
         distance_km = float(data['distance_km'])
         car_type = data['car_type']
         fare_type = data['fare_type']
         driver_charge = 300
         padi_charge = 500
 
-        # Fare calculation
+        # ---- Fare Calculation ----
         if fare_type == "per_km":
             rate = 13 if car_type == "ac" else 12
             total_fare = distance_km * rate + driver_charge + padi_charge
@@ -765,34 +829,77 @@ def booknow():
             extra = max(0, distance_km - 250) * (13 if car_type == "ac" else 12)
             total_fare = base + extra + driver_charge + padi_charge
 
+        # ---- Identify who booked ----
+        if 'admin_logged_in' in session:
+            booked_by = "admin"
+            customer_email = "admin@system.com"
+        elif 'user_email' in session:
+            booked_by = "user"
+            customer_email = session['user_email']
+        else:
+            booked_by = "guest"
+            customer_email = data.get('customer_email', "guest@nomail.com")
+
+        # ---- Save trip ----
         trip = Trip(
-            driver_id=data['driver_id'],
-            car_id=data['car_id'],
+            driver_id=driver_id,
+            car_id=car_id,
             pickup_location=data['pickup_location'],
             drop_location=data['drop_location'],
-            trip_date=data['trip_date'],
+            trip_date=trip_date,
             distance_km=distance_km,
             fare_type=fare_type,
             car_type=car_type,
             total_fare=total_fare,
             customer_name=data['customer_name'],
-            customer_email=session['user_email'],       # link with logged-in user
+            customer_email=customer_email,
             customer_phone=data['customer_phone'],
             customer_age=int(data['customer_age']),
             notes=data.get('trip_notes', ''),
-            passengers_accompanying=int(data.get('passengers_accompanying', 0))
+            passengers_accompanying=int(data.get('passengers_accompanying', 0)),
+            booked_by=booked_by
         )
 
         db.session.add(trip)
-        # Update car status
-        car = Car.query.get(data['car_id'])
-        car.status = data.get('car_status', 'booked')
+
+        # ---- Update Car Status ----
+        car = Car.query.get(car_id)
+        car.status = "booked"
+
 
         db.session.commit()
-        flash("✅ Booking confirmed", "success")
-        return redirect(url_for('dashboard'))
+
+        # ---- Redirect ----
+        if booked_by == "admin":
+            flash("✅ Admin Booking successfully", "success")
+            return redirect(url_for('dashboard'))
+        elif booked_by == "user":
+            flash("✅ Your Booking confirmed!", "success")
+            return redirect(url_for('user_cart'))
+        else:
+            flash("✅ Guest Booking saved!", "success")
+            return redirect(url_for('index'))
 
     return render_template('booknow.html', drivers=drivers, cars=cars)
+
+
+
+#delete trip route
+@app.route('/delete_trip/<int:trip_id>')
+def delete_trip(trip_id):
+    trip = Trip.query.get_or_404(trip_id)
+
+    # RESET CAR STATUS
+    if trip.car:
+        trip.car.status = "available"
+
+    db.session.delete(trip)
+    db.session.commit()
+
+    flash("Trip deleted successfully", "success")
+    return redirect(url_for('dashboard'))
+
+
 
 # # cart route
 @app.route('/user_cart')
@@ -804,6 +911,88 @@ def user_cart():
     user_email = session['user_email']
     trips = Trip.query.filter_by(customer_email=user_email).all()
     return render_template('user_cart.html', trips=trips)
+
+#cancel trip route
+@app.route('/cancel_trip/<int:trip_id>')
+def cancel_trip(trip_id):
+    if 'user_email' not in session:
+        flash("⚠️ Please login to cancel your trip", "warning")
+        return redirect(url_for('login'))
+
+    trip = Trip.query.get_or_404(trip_id)
+    if trip.customer_email != session['user_email']:
+        flash("❌ You can only cancel your own trips", "danger")
+        return redirect(url_for('user_cart'))
+
+    # Reset car status
+    if trip.car:
+        trip.car.status = "available"
+
+    db.session.delete(trip)
+    db.session.commit()
+    flash("✅ Trip cancelled successfully", "success")
+    return redirect(url_for('user_cart'))
+
+
+
+from flask import send_file
+import pandas as pd
+from io import BytesIO
+
+@app.route('/export_trips_excel')
+def export_trips_excel():
+    if not session.get('admin_logged_in'):
+        flash("⚠️ Admin login required", "warning")
+        return redirect(url_for('login'))
+
+    trips = Trip.query.all()
+
+    # Prepare trip data for export
+    data = []
+    for t in trips:
+        data.append({
+            "Trip ID": t.id,
+            "Customer Name": t.customer_name,
+            "Customer Email": t.customer_email,
+            "Customer Phone": t.customer_phone,
+            "Driver": t.driver.name if t.driver else "-",
+            "Car": f"{t.car.make} {t.car.model}" if t.car else "-",
+            "Pickup Location": t.pickup_location,
+            "Drop Location": t.drop_location,
+            "Trip Date": t.trip_date,
+            "Distance (km)": t.distance_km,
+            "Fare Type": t.fare_type,
+            "Car Type": t.car_type,
+            "Total Fare (₹)": t.total_fare,
+            "Passengers": t.passengers_accompanying,
+            "Booked By": t.booked_by,
+        })
+
+    if not data:
+        flash("⚠️ No trips found to export.", "warning")
+        return redirect(url_for('dashboard'))
+
+    # Create DataFrame
+    df = pd.DataFrame(data)
+
+    # Save Excel to memory (no file on disk)
+    output = BytesIO()
+    with pd.ExcelWriter(output, engine='openpyxl') as writer:
+        df.to_excel(writer, index=False, sheet_name='Trips')
+    output.seek(0)
+
+    # Send file as download
+    return send_file(
+        output,
+        as_attachment=True,
+        download_name=f"Trips_Report_{datetime.now().strftime('%Y%m%d_%H%M')}.xlsx",
+        mimetype='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+    )
+@app.route('/driver_cart')
+def driver_cart():
+    # Only show approved drivers
+    drivers = Other_Driver.query.filter_by(status="approved").all()
+    return render_template('driver_cart.html', drivers=drivers)
 
 # ---------------- RUN ----------------
 if __name__ == "__main__":

@@ -124,6 +124,15 @@
                     <label>Expiry</label>
                     <input type="text" name="driver_expiry" class="form-control" value="{{ driver.expiry if driver else '' }}">
                 </div>
+                 <div class="mb-3">
+                    <label>Status</label>
+    <select name="driver_status" class="form-select" required>
+    <option value="available" {% if driver and driver.status == 'available' %}selected{% endif %}>Available</option>
+    <option value="unavailable" {% if driver and driver.status == 'unavailable' %}selected{% endif %}>Unavailable</option>
+</select>
+
+
+                </div>
                 <div class="mb-3">
                     <label>Address</label>
                     <textarea name="driver_address" class="form-control">{{ driver.address if driver else '' }}</textarea>

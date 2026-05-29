@@ -136,7 +136,10 @@ body {
 #db_btn_signIn,
 #db_btn_regi,
 #db_btn_admin,
-#db_btn_cart {
+#db_btn_cart ,
+#db_btn_mech,
+#db_about,
+#db_driver{
   width: 110px;
   height: 35px;
   position: fixed;
@@ -146,16 +149,22 @@ body {
   transition: all 0.3s ease;
 }
 
-#theme { left: 64%; }
-#db_btn_signIn { left: 73%; }
-#db_btn_regi { left: 82%; }
+#theme { left: 13%; }
+#db_about{left: 21%;}
+#db_driver{left: 29%;}
+#db_btn_signIn { left: 64%; }
+#db_btn_regi { left: 72%; }
 /* #db_btn_admin { left: 91%; } */
-#db_btn_cart { left: 91%; }
+#db_btn_cart { left: 90%; }
+#db_btn_mech { left: 80%; }
 
 #theme:hover,
 #db_btn_signIn:hover,
 #db_btn_regi:hover,
-#db_btn_cart:hover {
+#db_btn_cart:hover,
+#db_btn_mech:hover,
+#db_about:hover,
+#db_driver:hover {
   background-color: white;
   color: #f39c12;
 }
@@ -163,7 +172,10 @@ body {
 #theme,
 #db_btn_regi_a,
 #db_btn_admin_a,
-#db_btn_cart {
+#db_btn_cart,
+#db_btn_mech_a,
+#db_about_a,
+#db_driver_a {
   text-decoration: none;
   color: white;
 }
@@ -171,10 +183,23 @@ body {
 #theme:hover,
 #db_btn_sign_a:hover,
 #db_btn_regi_a:hover,
-#db_btn_admin_a:hover {
+#db_btn_admin_a:hover,
+#db_btn_mech_a:hover,
+#db_about_a:hover,
+#db_driver_a:hover {
   color: #f39c12;
 }
-
+#city_select{
+  position: fixed;
+  top: 50px;
+  left:82%;
+  width: 120px;
+  height: 30px;
+  border: 1px solid white;
+  background-color: #f39c12;
+  color: white;
+  cursor: pointer;
+}
 /* =========================
    HERO / MAIN WALL
 ========================= */
@@ -314,4 +339,243 @@ body {
 
 @media (min-width: 1000px) {
   .vehicle-list { grid-template-columns: repeat(3, 1fr); }
+}
+/* =========================
+   EXTRA RESPONSIVE STYLES
+========================= */
+
+/* 🟡 Small Mobile (320px - 480px) */
+/* =========================
+   FIXED MOBILE (0 - 480px)
+========================= */
+@media (max-width: 480px) {
+
+  /* Navbar */
+  #db_navbar {
+    height: auto;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    background-color: #f39c12;
+  }
+
+  #db_logo {
+    width: 60px;
+    height: 60px;
+    position: static;
+  }
+
+  #db_title_name {
+    font-size: 1.4rem;
+    color: white;
+    margin-top: 60px;
+    margin-left: -20px;
+  }
+
+  /* Put all navbar buttons in one row */
+  .nav-actions {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  #theme,
+  #db_btn_signIn,
+  #db_btn_regi,
+  #db_btn_cart {
+    width: 34%;
+    height: 40px;
+    position: static;
+    margin-left: 200px;
+  }
+  #theme{
+    margin-top: -100px;
+    margin-left: -240px;
+    width: 30%;
+  }
+  #db_btn_regi{
+    margin-top: -70px;
+    margin-left: 85px;
+    width: 31%;
+  }
+  #db_btn_signIn{
+    margin-top: -5px;
+    width: 34%;
+  }
+  #db_about{
+  margin-left: 130px;
+  height: 40px;
+  width: 32%;
+  }
+  #db_driver{
+    margin-top: 48px;
+    margin-left: -15px;
+    height: 40px;
+  }
+#db_btn_mech{
+    width: 340%;
+    height: 40px;
+    position: static;
+    margin-left: 200px;
+    margin-top: 5px;
+  }
+  /* City dropdown */
+  #city_select {
+    position: absolute;
+    width: 100%;
+    position: static;
+    height: 40px;
+    margin-top: 10px;
+  }
+
+  /* Hero */
+  #db_mainWall {
+    height: 80vh;
+  }
+
+  #db_h1 {
+    font-size: 2rem;
+    text-align: center;
+  }
+
+  #db_p {
+    font-size: 1.2rem;
+    text-align: center;
+  }
+  /* Vehicle cards */
+  .vehicle-list {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .btn {
+    width: 100%;
+    font-size: 1.4rem;
+  }
+
+  /* Footer */
+  footer .container,
+  footer .row {
+    text-align: center;
+    flex-direction: column;
+  }
+
+}
+
+
+/* 🟢 Tablets (481px - 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+
+  #db_logo {
+    width: 80px;
+    height: 80px;
+  }
+
+  #db_title_name {
+    font-size: 1.6rem;
+  }
+
+  #theme,
+  #db_btn_signIn,
+  #db_btn_regi,
+  #db_btn_cart,
+  #db_btn_mech {
+    width: 100px;
+    height: 35px;
+    font-size: 0.9rem;
+    position: static;
+    margin: 4px;
+  }
+  #db_btn_signIn{
+    margin-left: 180px;
+  }
+
+  #db_navBarCaption {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .vehicle-list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  #db_mainWall {
+    height: 70vh;
+  }
+
+  #db_h1 {
+    font-size: 3rem;
+  }
+
+  #db_p {
+    font-size: 1.6rem;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+
+/* 🔵 Laptops (769px - 1200px) */
+@media (min-width: 769px) and (max-width: 1200px) {
+
+  #db_navbar {
+    height: auto;
+    padding: 10px 30px;
+  }
+
+  #db_logo {
+    width: 90px;
+    height: 90px;
+  }
+
+  #db_title_name {
+    font-size: 1.8rem;
+  }
+
+  #db_btn_signIn,
+  #db_btn_regi,
+  #db_btn_cart,
+  #theme,
+  #db_btn_mech {
+    width: 100px;
+    height: 35px;
+  }
+
+  .vehicle-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  #db_h1 {
+    font-size: 3.6rem;
+  }
+
+  #db_p {
+    font-size: 2rem;
+  }
+}
+
+/* 🖥️ Large Screens (above 1200px) */
+@media (min-width: 1201px) {
+  #db_h1 {
+    font-size: 4.5rem;
+  }
+
+  #db_p {
+    font-size: 2.4rem;
+  }
+
+  .vehicle-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
