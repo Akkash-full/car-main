@@ -666,6 +666,7 @@ def dashboard():
     cars = Car.query.all()
     trips = Trip.query.all()
     return render_template('dashboard.html', drivers=drivers, cars=cars, trips=trips)
+    
 
 # You can add driver/car CRUD and booking routes similar to your current code
 @app.route('/add_driver', methods=['GET', 'POST'])
